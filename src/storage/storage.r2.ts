@@ -16,6 +16,8 @@ export interface R2Config {
   accessKeyId: string;
   secretAccessKey: string;
   bucket: string;
+  /** Folder inside the bucket, e.g. `uploads/neowell`. Not part of the key the API stores. */
+  keyPrefix?: string;
 }
 
 /**
@@ -32,6 +34,15 @@ export class R2StorageService extends StorageService {
     }),
   ) {
     super();
+    const folder = (cfg.keyPrefix ?? '').replace(/^\/+|\/+$/g, '');
+    this.base = folder ? `${folder}/` : '';
+  }
+
+  private readonly base: string;
+
+  /** The stored key stays `prefix/uuid.ext`; the bucket folder is added only on the wire. */
+  private objectKey(key: string): string {
+    return this.base + key;
   }
 
   async put(prefix: string, originalName: string, data: Buffer): Promise<string> {
@@ -41,7 +52,7 @@ export class R2StorageService extends StorageService {
     const key = `${prefix}/${randomUUID()}${ext}`;
     await this.s3.send(new PutObjectCommand({
         Bucket: this.cfg.bucket,
-        Key: key,
+        Key: this.objectKey(key),
         Body: data,
         ContentType: guessMime(key),
       }),);
@@ -49,7 +60,7 @@ export class R2StorageService extends StorageService {
   }
 
   async read(key: string): Promise<Buffer> {
-    const res = await this.s3.send(new GetObjectCommand({ Bucket: this.cfg.bucket, Key: key }));
+    const res = await this.s3.send(new GetObjectCommand({ Bucket: this.cfg.bucket, Key: this.objectKey(key) }));
     if (!res.Body) throw new Error(`Empty object: ${key}`);
     return Buffer.from(await res.Body.transformToByteArray());
   }
@@ -60,7 +71,7 @@ export class R2StorageService extends StorageService {
       await this.s3.send(
         new DeleteObjectsCommand({
           Bucket: this.cfg.bucket,
-          Delete: { Objects: keys.slice(i, i + 1000).map((Key) => ({ Key })), Quiet: true },
+          Delete: { Objects: keys.slice(i, i + 1000).map((k) => ({ Key: this.objectKey(k) })), Quiet: true },
         }),
       );
     }

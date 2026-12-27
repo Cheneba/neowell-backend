@@ -54,7 +54,7 @@ Connect to `wss://<host>/ws`, then send `{"event":"auth","data":{"token":"<acces
 - **FCM**: Firebase console → Project settings → Service accounts → Generate key. Paste the JSON
   (or its base64) into `FIREBASE_SERVICE_ACCOUNT`.
 - **R2**: create a private bucket and an API token with Object Read & Write. Set `R2_ACCOUNT_ID`,
-  `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`.
+  `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`. `R2_KEY_PREFIX` (optional) puts every object under a folder of the bucket.
 - **Campay**: `CAMPAY_BASE_URL` is `https://demo.campay.net/api` for testing and
   `https://www.campay.net/api` for live. Auth is `CAMPAY_PERMANENT_TOKEN`, or `CAMPAY_APP_USERNAME` + `CAMPAY_APP_PASSWORD`. Status is polled by the `payment.status` job, so Campay's webhook is not used.
 

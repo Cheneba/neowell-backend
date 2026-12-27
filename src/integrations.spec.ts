@@ -156,6 +156,21 @@ describe('R2StorageService', () => {
     await r2.delete([key]);
     expect(send).toHaveBeenCalledTimes(3);
   });
+  it('puts every object under the configured bucket folder but stores the short key', async () => {
+    const send = jest.fn().mockResolvedValue({ Body: { transformToByteArray: async () => new Uint8Array([1]) } });
+    const r2 = new R2StorageService(
+      { accountId: 'a', accessKeyId: 'k', secretAccessKey: 's', bucket: 'b', keyPrefix: '/uploads/neowell/' },
+      { send } as never,
+    );
+    const key = await r2.put('babies', 'p.png', Buffer.from('x'));
+    expect(key).toMatch(/^babies\/[0-9a-f-]{36}\.png$/);
+    await r2.read(key);
+    await r2.delete([key]);
+    const [put, get, del] = send.mock.calls.map(([cmd]) => cmd.input);
+    expect(put.Key).toBe(`uploads/neowell/${key}`);
+    expect(get.Key).toBe(`uploads/neowell/${key}`);
+    expect(del.Delete.Objects).toEqual([{ Key: `uploads/neowell/${key}` }]);
+  });
 });
 
 describe('OpenAiSpeechToText', () => {

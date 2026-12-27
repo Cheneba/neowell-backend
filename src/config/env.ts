@@ -54,6 +54,8 @@ export const envSchema = z.object({
   /** Override for any other S3-compatible endpoint; defaults to the account's R2 endpoint. */
   R2_ENDPOINT: optional(z.string().url()),
   R2_REGION: z.string().default('auto'),
+  /** Folder inside the bucket that every object goes under, e.g. `uploads/neowell`. Empty = bucket root. */
+  R2_KEY_PREFIX: optional(z.string()),
   MAX_UPLOAD_MB: z.coerce.number().positive().default(10),
   FILE_URL_SECRET: secret,
 

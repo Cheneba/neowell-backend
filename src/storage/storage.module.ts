@@ -20,6 +20,7 @@ import { LocalStorageService, StorageService } from './storage.service';
             accountId: c.get('R2_ACCOUNT_ID', { infer: true }),
             endpoint: c.get('R2_ENDPOINT', { infer: true }),
             region: c.get('R2_REGION', { infer: true }),
+            keyPrefix: c.get('R2_KEY_PREFIX', { infer: true }),
             accessKeyId: c.get('R2_ACCESS_KEY_ID', { infer: true })!,
             secretAccessKey: c.get('R2_SECRET_ACCESS_KEY', { infer: true })!,
             bucket: c.get('R2_BUCKET', { infer: true })!,
