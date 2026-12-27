@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
+import { Env } from '../config/env';
 import { displayNames, NAMING_AGE_DAYS } from '../babies/baby-facts';
 import { toBabyLike } from '../babies/babies.service';
 import { CareStatus } from '../generated/prisma/enums';
@@ -13,12 +15,16 @@ const DAY = 86_400_000;
 /** Scheduled jobs J5, J6, J8, J9 (docs/05 §2). */
 @Injectable()
 export class MaintenanceService {
+  private readonly logRetentionDays: number;
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly jobs: JobsService,
     private readonly notifications: NotificationsService,
     private readonly storage: StorageService,
+    config: ConfigService<Env, true>,
   ) {
+    this.logRetentionDays = config.get('LOG_RETENTION_DAYS', { infer: true });
     this.jobs.register('storage.delete', async (p) => this.storage.delete(p.keys as string[]));
   }
 
@@ -99,7 +105,7 @@ export class MaintenanceService {
 
   /** J8: retention clean-up. */
   async cleanup(now = new Date()) {
-    const [otp, tokens, done, failed, hooks, stuck] = await Promise.all([
+    const [otp, tokens, done, failed, hooks, stuck, logs] = await Promise.all([
       this.prisma.otpCode.deleteMany({
         where: { createdAt: { lt: new Date(now.getTime() - DAY) } },
       }),
@@ -121,6 +127,9 @@ export class MaintenanceService {
         where: { createdAt: { lt: new Date(now.getTime() - 90 * DAY) } },
       }),
       this.jobs.requeueStuck(),
+      this.prisma.logBatch.deleteMany({
+        where: { createdAt: { lt: new Date(now.getTime() - this.logRetentionDays * DAY) } },
+      }),
     ]);
     return {
       otp: otp.count,
@@ -128,6 +137,7 @@ export class MaintenanceService {
       jobs: done.count + failed.count,
       webhooks: hooks.count,
       requeued: stuck.count,
+      logs: logs.count,
     };
   }
 

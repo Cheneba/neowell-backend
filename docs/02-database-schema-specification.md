@@ -12,7 +12,7 @@
 
 ## 1. Overview
 
-The schema has 27 tables and 37 enums, grouped into ten domains:
+The schema has 28 tables and 37 enums, grouped into ten domains:
 
 | Domain | Tables | Serves |
 |---|---|---|
@@ -93,7 +93,7 @@ AWAITING_PAYMENT ──pay ok──▶ REQUESTED ──accept──▶ CONFIRMED
 
 **Payment status** (`Consultation.paymentStatus`): `UNPAID → PENDING → PAID → (REFUND_PENDING → REFUNDED)`, or `PENDING → FAILED → (retry) PENDING`.
 
-**Clinician verification**: `PENDING_DOCUMENTS → (photo + 3 documents, then the doctor submits) PENDING_REVIEW → VERIFIED | REJECTED`. `REJECTED → (fix, then submit again) PENDING_REVIEW`. Any status → `SUSPENDED` (admin).
+**Clinician verification**: `PENDING_DOCUMENTS → (3 documents) PENDING_REVIEW → VERIFIED | REJECTED`. `REJECTED → (re-upload) PENDING_REVIEW`. Any status → `SUSPENDED` (admin).
 
 **Recheck**: `PENDING → DONE | MISSED`.
 
@@ -116,6 +116,7 @@ Every person with an account: caregiver, clinician or admin. Holds consents and 
 | `id` | `String` | no | PK | uuid() |  |
 | `phone` | `String` | no | UQ |  | E.164, e.g. +2376XXXXXXXX. Never exposed to the other party of a consultation. |
 | `email` | `String` | yes | UQ |  |  |
+| `passwordHash` | `String` | yes |  |  |  |
 | `firstName` | `String` | yes |  |  |  |
 | `lastName` | `String` | yes |  |  | Used for the hospital naming convention "Baby <lastName>" |
 | `role` | `Role` (enum) | no |  | CAREGIVER |  |
@@ -617,7 +618,7 @@ Push-notification device (Expo push token) of a user (FR-ACC-05).
 |---|---|---|---|---|---|
 | `id` | `String` | no | PK | uuid() |  |
 | `userId` | `String` | no | FK → User |  |  |
-| `expoPushToken` | `String` | no | UQ |  |  |
+| `pushToken` | `String` | no | UQ |  | FCM or Expo token, whichever PUSH_DRIVER issues |
 | `platform` | `String` | no |  |  | android / ios / web |
 | `lastSeenAt` | `DateTime` | no |  | now() |  |
 | `createdAt` | `DateTime` | no |  | now() |  |
@@ -774,7 +775,3 @@ Who did what, when (FR-AUD). No request bodies.
 | `HomeRemedy` | `conditionId`, `order`, `textEn`, `textFr`, `minAgeDays` |
 
 These tables are added by a later migration together with an import script for the spreadsheet columns: *condition · how identified · can the mother identify it · home or hospital · home remedies · severity*.
-
-### Access while not verified
-
-A clinician whose `verificationStatus` is not `VERIFIED` is refused on every route except those marked `@AllowUnverified()` (`/me`, `/clinicians/me*` onboarding routes, `PUT /auth/web/credentials`). The refusal is `403` with code `CLINICIAN_SUSPENDED` or `CLINICIAN_NOT_VERIFIED`. The status is read on each request, so suspending a clinician cuts off a session that is already open. `GET /me` returns `verificationStatus` and `support: { email, phone }` (from `SUPPORT_EMAIL` and `SUPPORT_PHONE`) so the clients can show a "contact support" screen.

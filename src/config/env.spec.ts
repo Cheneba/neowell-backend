@@ -20,6 +20,35 @@ describe('validateEnv drivers', () => {
   ])('rejects %j without credentials', (extra, missing) =>
     expect(() => validateEnv({ ...base, ...extra })).toThrow(missing),
   );
+  it.each([
+    [{ VERCEL: '1' }, 'STORAGE_DRIVER=local'],
+    [
+      {
+        VERCEL: '1',
+        STORAGE_DRIVER: 'r2',
+        R2_ACCOUNT_ID: 'a',
+        R2_ACCESS_KEY_ID: 'k',
+        R2_SECRET_ACCESS_KEY: 's',
+        R2_BUCKET: 'b',
+        LOG_DRIVER: 'file',
+      },
+      'LOG_DRIVER=file',
+    ],
+  ])('refuses disk drivers on Vercel %j', (extra, msg) =>
+    expect(() => validateEnv({ ...base, ...extra })).toThrow(msg),
+  );
+  it('accepts Vercel with R2 storage', () =>
+    expect(() =>
+      validateEnv({
+        ...base,
+        VERCEL: '1',
+        STORAGE_DRIVER: 'r2',
+        R2_ACCOUNT_ID: 'a',
+        R2_ACCESS_KEY_ID: 'k',
+        R2_SECRET_ACCESS_KEY: 's',
+        R2_BUCKET: 'b',
+      }),
+    ).not.toThrow());
   it('accepts Campay with just a permanent token', () =>
     expect(() =>
       validateEnv({ ...base, PAYMENT_PROVIDER: 'CAMPAY', CAMPAY_PERMANENT_TOKEN: 't' }),

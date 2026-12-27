@@ -89,6 +89,15 @@ export const envSchema = z.object({
   SUPPORT_PHONE: optional(z.string()),
 
   LOG_DIR: z.string().default('logs'),
+  /**
+   * Where log files go: `file` (LOG_DIR on disk), `storage` (batched objects under `logs/` in the
+   * storage driver, i.e. R2) or `console`. Defaults to `storage` on Vercel, `file` elsewhere.
+   */
+  LOG_DRIVER: optional(z.enum(['file', 'storage', 'console'])),
+  /** Days to keep the database copy of the logs (table LogBatch). The files in storage are kept. */
+  LOG_RETENTION_DAYS: z.coerce.number().int().min(1).default(14),
+  /** Set by Vercel. The disk there is read-only, so nothing may be written to it. */
+  VERCEL: optional(z.string()),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -119,6 +128,10 @@ export function validateEnv(raw: Record<string, unknown>): Env {
       'R2_SECRET_ACCESS_KEY',
       'R2_BUCKET',
     ]);
+  if (env.VERCEL && env.STORAGE_DRIVER === 'local')
+    throw new Error('STORAGE_DRIVER=local cannot be used on Vercel (read-only disk): use r2');
+  if (env.VERCEL && env.LOG_DRIVER === 'file')
+    throw new Error('LOG_DRIVER=file cannot be used on Vercel (read-only disk): use storage');
   if (env.PAYMENT_PROVIDER === 'CAMPAY' && !env.CAMPAY_PERMANENT_TOKEN)
     need('PAYMENT_PROVIDER=CAMPAY', ['CAMPAY_APP_USERNAME', 'CAMPAY_APP_PASSWORD']);
   if (env.NODE_ENV === 'production' && env.SMS_PROVIDER === 'console') {

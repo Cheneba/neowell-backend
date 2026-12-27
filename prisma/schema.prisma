@@ -788,6 +788,20 @@ model Job {
   @@index([status, runAt])
 }
 
+/// Copy of each batch of application logs also written to object storage (`logs/` in R2).
+/// Lets the logs be searched with SQL when the host has no log retention. Purged after
+/// LOG_RETENTION_DAYS. Holds no request bodies or health data (see the audit interceptor).
+model LogBatch {
+  id        String   @id @default(uuid())
+  /// Storage key of the same batch, e.g. logs/2026-12-27/090238-ab12cd-0.log
+  key       String
+  lines     Int
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
 /// Every inbound webhook, stored before processing: idempotency + audit.
 model WebhookEvent {
   id             String    @id @default(uuid())

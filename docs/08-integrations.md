@@ -64,3 +64,12 @@ Connect to `wss://<host>/ws`, then send `{"event":"auth","data":{"token":"<acces
 `POST /admin/integrations/test {channel: "sms"|"email"|"push"|"realtime"|"storage", to}` fires a real
 test through that driver and returns the vendor error text if it fails. Push and realtime go to the
 calling admin's own devices and connections.
+
+## Logs on hosts with no writable disk (Vercel)
+
+`LOG_DRIVER` picks where log lines go besides the console: `file` (LOG_DIR), `storage` or `console`.
+On Vercel it defaults to `storage`, and `STORAGE_DRIVER=local` / `LOG_DRIVER=file` are refused at boot.
+`storage` writes batches as `logs/YYYY-MM-DD/<time>-<instance>-<n>.log` through the storage driver
+(so under `R2_KEY_PREFIX` in R2) and a copy of each batch into the `LogBatch` table, which the nightly
+clean-up trims after `LOG_RETENTION_DAYS`. Batches are flushed after every HTTP response (via
+`waitUntil` on Vercel) because a function may be frozen once it has answered.

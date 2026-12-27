@@ -59,6 +59,17 @@ export class R2StorageService extends StorageService {
     return key;
   }
 
+  async putAt(key: string, data: Buffer, contentType = guessMime(key)): Promise<void> {
+    await this.s3.send(
+      new PutObjectCommand({
+        Bucket: this.cfg.bucket,
+        Key: this.objectKey(key),
+        Body: data,
+        ContentType: contentType,
+      }),
+    );
+  }
+
   async read(key: string): Promise<Buffer> {
     const res = await this.s3.send(new GetObjectCommand({ Bucket: this.cfg.bucket, Key: this.objectKey(key) }));
     if (!res.Body) throw new Error(`Empty object: ${key}`);

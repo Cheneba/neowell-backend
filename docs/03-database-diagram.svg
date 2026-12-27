@@ -34,20 +34,20 @@
 <line x1="354" y1="694.0" x2="414" y2="884" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="704" y1="676" x2="872" y2="423" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="394" y1="694.0" x2="354" y2="780.0" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="414" y1="914" x2="334" y2="404" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<line x1="414" y1="914" x2="334" y2="423" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="704" y1="914" x2="872" y2="423" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="852" y1="694.0" x2="354" y2="394" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<line x1="852" y1="694.0" x2="354" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1222" y1="694.0" x2="1182" y2="780.0" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1242" y1="914" x2="1182" y2="989.5" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1680" y1="694.0" x2="1182" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="1680" y1="694.0" x2="354" y2="394" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<line x1="1680" y1="694.0" x2="354" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1680" y1="694.0" x2="1182" y2="979.5" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1680" y1="694.0" x2="354" y2="979.5" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1680" y1="1273" x2="724" y2="1544.0" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="2050" y1="694.0" x2="2010" y2="789.5" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="2050" y1="694.0" x2="354" y2="394" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<line x1="2050" y1="694.0" x2="354" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="2070" y1="933" x2="2010" y2="1027.5" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="2050" y1="951.0" x2="354" y2="394" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<line x1="2050" y1="951.0" x2="354" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="2050" y1="951.0" x2="1182" y2="1027.5" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="354" y1="1544.0" x2="1680" y2="1273" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="704" y1="1526" x2="852" y2="1216" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
@@ -55,10 +55,10 @@
 <line x1="1162" y1="1526" x2="1680" y2="1273" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1017.0" y1="1726" x2="1017.0" y2="1696" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
 <line x1="1222" y1="1667" x2="1182" y2="1744.0" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="1700" y1="1526" x2="354" y2="394" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="1700" y1="1726" x2="354" y2="394" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<line x1="2528" y1="1764" x2="354" y2="394" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
-<rect x="24" y="44" width="330" height="360" rx="10" fill="#fff" stroke="#2C6CB5" stroke-width="2"/>
+<line x1="1700" y1="1526" x2="354" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<line x1="1700" y1="1726" x2="354" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<line x1="2528" y1="1764" x2="354" y2="413" stroke="#5E6E82" stroke-width="1.5" marker-end="url(#tri)" opacity="0.8"/>
+<rect x="24" y="44" width="330" height="379" rx="10" fill="#fff" stroke="#2C6CB5" stroke-width="2"/>
 <path d="M24,80 V54 a10,10 0 0 1 10,-10 H344 a10,10 0 0 1 10,10 V80 Z" fill="#62A6EA" stroke="#2C6CB5" stroke-width="2"/>
 <text x="189.0" y="68" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">User</text>
 <text x="34" y="104" font-size="11" font-weight="bold" fill="#C2446A">PK</text>
@@ -71,44 +71,47 @@
 <text x="62" y="142" font-size="12.5" fill="#1E2B3C">email</text>
 <text x="344" y="142" font-size="12" fill="#5E6E82" text-anchor="end">String?</text>
 <text x="34" y="161" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="161" font-size="12.5" fill="#1E2B3C">firstName</text>
+<text x="62" y="161" font-size="12.5" fill="#1E2B3C">passwordHash</text>
 <text x="344" y="161" font-size="12" fill="#5E6E82" text-anchor="end">String?</text>
 <text x="34" y="180" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="180" font-size="12.5" fill="#1E2B3C">lastName</text>
+<text x="62" y="180" font-size="12.5" fill="#1E2B3C">firstName</text>
 <text x="344" y="180" font-size="12" fill="#5E6E82" text-anchor="end">String?</text>
 <text x="34" y="199" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="199" font-size="12.5" fill="#1E2B3C">role</text>
-<text x="344" y="199" font-size="12" fill="#5E6E82" text-anchor="end">Role</text>
+<text x="62" y="199" font-size="12.5" fill="#1E2B3C">lastName</text>
+<text x="344" y="199" font-size="12" fill="#5E6E82" text-anchor="end">String?</text>
 <text x="34" y="218" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="218" font-size="12.5" fill="#1E2B3C">locale</text>
-<text x="344" y="218" font-size="12" fill="#5E6E82" text-anchor="end">Locale</text>
+<text x="62" y="218" font-size="12.5" fill="#1E2B3C">role</text>
+<text x="344" y="218" font-size="12" fill="#5E6E82" text-anchor="end">Role</text>
 <text x="34" y="237" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="237" font-size="12.5" fill="#1E2B3C">region</text>
-<text x="344" y="237" font-size="12" fill="#5E6E82" text-anchor="end">String?</text>
+<text x="62" y="237" font-size="12.5" fill="#1E2B3C">locale</text>
+<text x="344" y="237" font-size="12" fill="#5E6E82" text-anchor="end">Locale</text>
 <text x="34" y="256" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="256" font-size="12.5" fill="#1E2B3C">city</text>
+<text x="62" y="256" font-size="12.5" fill="#1E2B3C">region</text>
 <text x="344" y="256" font-size="12" fill="#5E6E82" text-anchor="end">String?</text>
 <text x="34" y="275" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="275" font-size="12.5" fill="#1E2B3C">isActive</text>
-<text x="344" y="275" font-size="12" fill="#5E6E82" text-anchor="end">Boolean</text>
+<text x="62" y="275" font-size="12.5" fill="#1E2B3C">city</text>
+<text x="344" y="275" font-size="12" fill="#5E6E82" text-anchor="end">String?</text>
 <text x="34" y="294" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="294" font-size="12.5" fill="#1E2B3C">consentDataCollectionAt</text>
-<text x="344" y="294" font-size="12" fill="#5E6E82" text-anchor="end">DateTime?</text>
+<text x="62" y="294" font-size="12.5" fill="#1E2B3C">isActive</text>
+<text x="344" y="294" font-size="12" fill="#5E6E82" text-anchor="end">Boolean</text>
 <text x="34" y="313" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="313" font-size="12.5" fill="#1E2B3C">consentClinicianShareAt</text>
+<text x="62" y="313" font-size="12.5" fill="#1E2B3C">consentDataCollectionAt</text>
 <text x="344" y="313" font-size="12" fill="#5E6E82" text-anchor="end">DateTime?</text>
 <text x="34" y="332" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="332" font-size="12.5" fill="#1E2B3C">consentRecordingAt</text>
+<text x="62" y="332" font-size="12.5" fill="#1E2B3C">consentClinicianShareAt</text>
 <text x="344" y="332" font-size="12" fill="#5E6E82" text-anchor="end">DateTime?</text>
 <text x="34" y="351" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="351" font-size="12.5" fill="#1E2B3C">deletionRequestedAt</text>
+<text x="62" y="351" font-size="12.5" fill="#1E2B3C">consentRecordingAt</text>
 <text x="344" y="351" font-size="12" fill="#5E6E82" text-anchor="end">DateTime?</text>
 <text x="34" y="370" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="370" font-size="12.5" fill="#1E2B3C">createdAt</text>
-<text x="344" y="370" font-size="12" fill="#5E6E82" text-anchor="end">DateTime</text>
+<text x="62" y="370" font-size="12.5" fill="#1E2B3C">deletionRequestedAt</text>
+<text x="344" y="370" font-size="12" fill="#5E6E82" text-anchor="end">DateTime?</text>
 <text x="34" y="389" font-size="11" font-weight="bold" fill="#5E6E82"></text>
-<text x="62" y="389" font-size="12.5" fill="#1E2B3C">updatedAt</text>
+<text x="62" y="389" font-size="12.5" fill="#1E2B3C">createdAt</text>
 <text x="344" y="389" font-size="12" fill="#5E6E82" text-anchor="end">DateTime</text>
+<text x="34" y="408" font-size="11" font-weight="bold" fill="#5E6E82"></text>
+<text x="62" y="408" font-size="12.5" fill="#1E2B3C">updatedAt</text>
+<text x="344" y="408" font-size="12" fill="#5E6E82" text-anchor="end">DateTime</text>
 <rect x="394" y="44" width="330" height="189" rx="10" fill="#fff" stroke="#2C6CB5" stroke-width="2"/>
 <path d="M394,80 V54 a10,10 0 0 1 10,-10 H714 a10,10 0 0 1 10,10 V80 Z" fill="#62A6EA" stroke="#2C6CB5" stroke-width="2"/>
 <text x="559.0" y="68" font-size="17" font-weight="bold" fill="#fff" text-anchor="middle">OtpCode</text>
@@ -920,7 +923,7 @@
 <text x="1718" y="1605" font-size="12.5" fill="#1E2B3C">userId</text>
 <text x="2000" y="1605" font-size="12" fill="#5E6E82" text-anchor="end">String</text>
 <text x="1690" y="1624" font-size="11" font-weight="bold" fill="#5E6E82">UQ</text>
-<text x="1718" y="1624" font-size="12.5" fill="#1E2B3C">expoPushToken</text>
+<text x="1718" y="1624" font-size="12.5" fill="#1E2B3C">pushToken</text>
 <text x="2000" y="1624" font-size="12" fill="#5E6E82" text-anchor="end">String</text>
 <text x="1690" y="1643" font-size="11" font-weight="bold" fill="#5E6E82"></text>
 <text x="1718" y="1643" font-size="12.5" fill="#1E2B3C">platform</text>

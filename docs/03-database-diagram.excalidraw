@@ -659,7 +659,7 @@
    "x": 24,
    "y": 44,
    "width": 330,
-   "height": 360,
+   "height": 379,
    "angle": 0,
    "strokeColor": "#2C6CB5",
    "backgroundColor": "#FFFFFF",
@@ -805,7 +805,7 @@
    "x": 34,
    "y": 90,
    "width": 310,
-   "height": 304,
+   "height": 323,
    "angle": 0,
    "strokeColor": "#1E2B3C",
    "backgroundColor": "transparent",
@@ -827,13 +827,13 @@
    "updated": 1760000000000,
    "link": null,
    "locked": false,
-   "text": "PK id                    String\nUQ phone                 String\nUQ email                 String?\n   firstName             String?\n   lastName              String?\n   role                  Role\n   locale                Locale\n   region                String?\n   city                  String?\n   isActive              Boolean\n   consentDataCollectionAtDateTime?\n   consentClinicianShareAtDateTime?\n   consentRecordingAt    DateTime?\n   deletionRequestedAt   DateTime?\n   createdAt             DateTime\n   updatedAt             DateTime",
+   "text": "PK id                    String\nUQ phone                 String\nUQ email                 String?\n   passwordHash          String?\n   firstName             String?\n   lastName              String?\n   role                  Role\n   locale                Locale\n   region                String?\n   city                  String?\n   isActive              Boolean\n   consentDataCollectionAtDateTime?\n   consentClinicianShareAtDateTime?\n   consentRecordingAt    DateTime?\n   deletionRequestedAt   DateTime?\n   createdAt             DateTime\n   updatedAt             DateTime",
    "fontSize": 12.5,
    "fontFamily": 3,
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
-   "originalText": "PK id                    String\nUQ phone                 String\nUQ email                 String?\n   firstName             String?\n   lastName              String?\n   role                  Role\n   locale                Locale\n   region                String?\n   city                  String?\n   isActive              Boolean\n   consentDataCollectionAtDateTime?\n   consentClinicianShareAtDateTime?\n   consentRecordingAt    DateTime?\n   deletionRequestedAt   DateTime?\n   createdAt             DateTime\n   updatedAt             DateTime",
+   "originalText": "PK id                    String\nUQ phone                 String\nUQ email                 String?\n   passwordHash          String?\n   firstName             String?\n   lastName              String?\n   role                  Role\n   locale                Locale\n   region                String?\n   city                  String?\n   isActive              Boolean\n   consentDataCollectionAtDateTime?\n   consentClinicianShareAtDateTime?\n   consentRecordingAt    DateTime?\n   deletionRequestedAt   DateTime?\n   createdAt             DateTime\n   updatedAt             DateTime",
    "autoResize": true,
    "lineHeight": 1.25
   },
@@ -4242,13 +4242,13 @@
    "updated": 1760000000000,
    "link": null,
    "locked": false,
-   "text": "PK id                    String\nFK userId                String\nUQ expoPushToken         String\n   platform              String\n   lastSeenAt            DateTime\n   createdAt             DateTime",
+   "text": "PK id                    String\nFK userId                String\nUQ pushToken             String\n   platform              String\n   lastSeenAt            DateTime\n   createdAt             DateTime",
    "fontSize": 12.5,
    "fontFamily": 3,
    "textAlign": "left",
    "verticalAlign": "top",
    "containerId": null,
-   "originalText": "PK id                    String\nFK userId                String\nUQ expoPushToken         String\n   platform              String\n   lastSeenAt            DateTime\n   createdAt             DateTime",
+   "originalText": "PK id                    String\nFK userId                String\nUQ pushToken             String\n   platform              String\n   lastSeenAt            DateTime\n   createdAt             DateTime",
    "autoResize": true,
    "lineHeight": 1.25
   },
@@ -5529,7 +5529,7 @@
    "x": 414,
    "y": 914,
    "width": 80,
-   "height": 510,
+   "height": 491,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -5558,7 +5558,7 @@
     ],
     [
      -80,
-     -510
+     -491
     ]
    ],
    "lastCommittedPoint": null,
@@ -5635,7 +5635,7 @@
    "x": 852,
    "y": 694.0,
    "width": 498,
-   "height": 300.0,
+   "height": 281.0,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -5664,7 +5664,7 @@
     ],
     [
      -498,
-     -300.0
+     -281.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -5847,7 +5847,7 @@
    "x": 1680,
    "y": 694.0,
    "width": 1326,
-   "height": 300.0,
+   "height": 281.0,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -5876,7 +5876,7 @@
     ],
     [
      -1326,
-     -300.0
+     -281.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -6112,7 +6112,7 @@
    "x": 2050,
    "y": 694.0,
    "width": 1696,
-   "height": 300.0,
+   "height": 281.0,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -6141,7 +6141,7 @@
     ],
     [
      -1696,
-     -300.0
+     -281.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -6218,7 +6218,7 @@
    "x": 2050,
    "y": 951.0,
    "width": 1696,
-   "height": 557.0,
+   "height": 538.0,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -6247,7 +6247,7 @@
     ],
     [
      -1696,
-     -557.0
+     -538.0
     ]
    ],
    "lastCommittedPoint": null,
@@ -6642,7 +6642,7 @@
    "x": 1700,
    "y": 1526,
    "width": 1346,
-   "height": 1132,
+   "height": 1113,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -6671,7 +6671,7 @@
     ],
     [
      -1346,
-     -1132
+     -1113
     ]
    ],
    "lastCommittedPoint": null,
@@ -6695,7 +6695,7 @@
    "x": 1700,
    "y": 1726,
    "width": 1346,
-   "height": 1332,
+   "height": 1313,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -6724,7 +6724,7 @@
     ],
     [
      -1346,
-     -1332
+     -1313
     ]
    ],
    "lastCommittedPoint": null,
@@ -6748,7 +6748,7 @@
    "x": 2528,
    "y": 1764,
    "width": 2174,
-   "height": 1370,
+   "height": 1351,
    "angle": 0,
    "strokeColor": "#5E6E82",
    "backgroundColor": "transparent",
@@ -6777,7 +6777,7 @@
     ],
     [
      -2174,
-     -1370
+     -1351
     ]
    ],
    "lastCommittedPoint": null,

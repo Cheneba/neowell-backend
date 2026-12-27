@@ -13,6 +13,8 @@ import { Env } from '../config/env';
 export abstract class StorageService {
   /** Stores the bytes under `prefix/` and returns the opaque storage key. */
   abstract put(prefix: string, originalName: string, data: Buffer): Promise<string>;
+  /** Stores the bytes under an exact key (used for logs, whose names carry the date). */
+  abstract putAt(key: string, data: Buffer, contentType?: string): Promise<void>;
   abstract read(key: string): Promise<Buffer>;
   abstract delete(keys: string[]): Promise<void>;
 }
@@ -35,6 +37,12 @@ export class LocalStorageService extends StorageService {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, data, { mode: 0o600 });
     return key;
+  }
+
+  async putAt(key: string, data: Buffer): Promise<void> {
+    const path = this.pathFor(key);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, data, { mode: 0o600 });
   }
 
   read(key: string): Promise<Buffer> {
