@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { resolveDatabaseUrl } from './database-url';
 
 const secret = z.string().min(32, 'must be at least 32 characters');
 /** Treats `KEY=` (empty) as unset. */
@@ -13,7 +14,13 @@ export const envSchema = z.object({
   /** Public URL of the web dashboard, used in emails to admins. */
   DASHBOARD_URL: z.string().url().default('http://localhost:3001'),
 
-  DATABASE_URL: z.string().url(),
+  /**
+   * Postgres connection. Resolved by `resolveDatabaseUrl`: the Vercel-provided NEOWELL_* variables
+   * first, then this one as the fallback (local `.env`). See config/database-url.ts.
+   */
+  DATABASE_URL: optional(z.string()),
+  /** Comma-separated variable names to look in, replacing the default order. */
+  DATABASE_URL_SOURCES: optional(z.string()),
 
   JWT_ACCESS_SECRET: secret,
   JWT_ACCESS_TTL: z.string().default('15m'),
@@ -100,7 +107,12 @@ export const envSchema = z.object({
   VERCEL: optional(z.string()),
 });
 
-export type Env = z.infer<typeof envSchema>;
+/** The validated environment, with the database URL resolved (see `resolveDatabaseUrl`). */
+export type Env = Omit<z.infer<typeof envSchema>, 'DATABASE_URL'> & {
+  DATABASE_URL: string;
+  /** Name of the variable DATABASE_URL was taken from. */
+  DATABASE_SOURCE: string;
+};
 
 export function validateEnv(raw: Record<string, unknown>): Env {
   const parsed = envSchema.safeParse(raw);
@@ -108,7 +120,8 @@ export function validateEnv(raw: Record<string, unknown>): Env {
     const issues = parsed.error.issues.map((i) => `  ${i.path.join('.')}: ${i.message}`);
     throw new Error(`Invalid environment configuration:\n${issues.join('\n')}`);
   }
-  const env = parsed.data;
+  const db = resolveDatabaseUrl(raw);
+  const env: Env = { ...parsed.data, DATABASE_URL: db.url, DATABASE_SOURCE: db.source };
   // Each real driver needs its credentials; fail at boot rather than on the first request.
   const need = (driver: string, vars: (keyof Env)[]) => {
     const missing = vars.filter((k) => !env[k]);

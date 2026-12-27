@@ -10,6 +10,15 @@ const base = {
 
 describe('validateEnv drivers', () => {
   it('accepts the defaults', () => expect(() => validateEnv(base)).not.toThrow());
+  it('requires some database URL', () => {
+    const { DATABASE_URL: _unused, ...noDb } = base;
+    expect(() => validateEnv(noDb)).toThrow('No database URL found');
+  });
+  it('resolves NEOWELL_* before DATABASE_URL', () =>
+    expect(validateEnv({ ...base, NEOWELL_DATABASE_URL: 'postgres://h/d' })).toMatchObject({
+      DATABASE_URL: 'postgres://h/d',
+      DATABASE_SOURCE: 'NEOWELL_DATABASE_URL',
+    }));
   it.each([
     [{ SMS_PROVIDER: 'twilio' }, 'TWILIO_ACCOUNT_SID'],
     [{ SMS_PROVIDER: 'twilio', TWILIO_ACCOUNT_SID: 'a', TWILIO_AUTH_TOKEN: 'b' }, 'TWILIO_FROM'],

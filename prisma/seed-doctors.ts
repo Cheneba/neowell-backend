@@ -8,6 +8,7 @@
  */
 import 'dotenv/config';
 import { PrismaPg } from '@prisma/adapter-pg';
+import { resolveDatabaseUrl } from '../src/config/database-url';
 import { PrismaClient } from '../src/generated/prisma/client';
 
 if (process.env.NODE_ENV === 'production') {
@@ -16,7 +17,9 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 const prisma = new PrismaClient({
-  adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL! }),
+  adapter: new PrismaPg({
+    connectionString: resolveDatabaseUrl(process.env, { direct: true }).url,
+  }),
 });
 
 type Status = 'VERIFIED' | 'PENDING_REVIEW' | 'PENDING_DOCUMENTS' | 'REJECTED' | 'SUSPENDED';
@@ -274,7 +277,9 @@ async function main() {
       feeAudioXaf: d.media.audio ?? 0,
       feeVideoXaf: d.media.video ?? 0,
       availableNowUntil:
-        d.availableNowHours === null ? null : new Date(Date.now() + d.availableNowHours * 3_600_000),
+        d.availableNowHours === null
+          ? null
+          : new Date(Date.now() + d.availableNowHours * 3_600_000),
       verificationStatus: d.status,
       verificationNote: d.note ?? null,
       verifiedAt: verified ? new Date(Date.now() - 30 * 86_400_000) : null,

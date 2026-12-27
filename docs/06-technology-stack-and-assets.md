@@ -113,7 +113,7 @@
 
 See `.env.example`. Groups:
 - server: `NODE_ENV`, `PORT`, `CORS_ORIGINS`, `PUBLIC_BASE_URL`
-- database: `DATABASE_URL`
+- database: the first Postgres URL found in `NEOWELL_DATABASE_URL_POOLED`, `NEOWELL_DATABASE_URL`, `NEOWELL_POSTGRES_URL`, then `DATABASE_URL` (fallback); override the list with `DATABASE_URL_SOURCES` (`src/config/database-url.ts`). Only `postgres://` / `postgresql://` URLs are accepted; migrations and seeds use the non-pooled list.
 - auth: `JWT_*`, `OTP_*`
 - SMS: `SMS_PROVIDER`
 - storage: `STORAGE_*`, `FILE_URL_SECRET`, `MAX_UPLOAD_MB`
