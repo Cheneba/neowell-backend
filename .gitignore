@@ -8,3 +8,4 @@ logs/
 !.env.example
 *.log
 tsconfig*.tsbuildinfo
+.vercel
