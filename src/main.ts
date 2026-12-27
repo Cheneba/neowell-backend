@@ -62,7 +62,19 @@ async function bootstrap() {
       .setVersion('0.1.0')
       .addBearerAuth()
       .build();
-    SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, doc));
+    // Serverless bundles do not ship swagger-ui-dist's static files, so load them from a CDN there.
+    const cdn = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5';
+    SwaggerModule.setup(
+      'docs',
+      app,
+      SwaggerModule.createDocument(app, doc),
+      process.env.VERCEL
+        ? {
+            customCssUrl: `${cdn}/swagger-ui.css`,
+            customJs: [`${cdn}/swagger-ui-bundle.js`, `${cdn}/swagger-ui-standalone-preset.js`],
+          }
+        : undefined,
+    );
   }
 
   const port = config.get('PORT', { infer: true });
